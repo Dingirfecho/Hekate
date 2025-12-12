@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hekate — Story, Sources & Characteristics</title>
+  <meta name="description" content="An interactive guide to Hekate: mythic story, ancient sources, epithets, symbols, and cultural evolution by Dr.Fede Andino." />
+
+  <style>
+    :root{
+      --bg:#1c110a;
+      --accent:#c52233;
+      --text:#f6efe9;
+      --muted:#d9c6bb;
+      --card:#27170f;
+      --card2:#21130c;
+      --line:rgba(245,239,233,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(197,34,51,.16), transparent 60%),
+                  radial-gradient(900px 600px at 85% 0%, rgba(197,34,51,.10), transparent 55%),
+                  linear-gradient(180deg, #140c07, var(--bg));
+      color:var(--text);
+      line-height:1.55;
+      letter-spacing:.2px;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 70px}
+
+    /* Header */
+    header{
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(39,23,15,.9), rgba(28,17,10,.7));
+      box-shadow: var(--shadow);
+      padding:22px 18px 14px;
+      overflow:hidden;
+    }
+    header:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 220px at 20% 10%, rgba(197,34,51,.35), transparent 60%),
+                  radial-gradient(480px 200px at 80% 20%, rgba(197,34,51,.20), transparent 58%);
+      pointer-events:none;
+      filter: blur(2px);
+      opacity:.9;
+    }
+    .header-inner{position:relative; display:grid; gap:14px}
+    .kicker{
+      display:flex; align-items:center; gap:10px;
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+    }
+    .dot{width:8px;height:8px;border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(197,34,51,.18)}
+    h1{
+      margin:0;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height:1.1;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      max-width:78ch;
+    }
+
+    /* Sticky nav */
+    nav{
+      position:sticky; top:0;
+      z-index:20;
+      margin-top:14px;
+      background: rgba(28,17,10,.75);
+      backdrop-filter: blur(10px);
+      border:1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      padding:10px 10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .nav-links{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(39,23,15,.7);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius: 999px;
+      font-size:13px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      border-color: rgba(197,34,51,.55);
+      background: rgba(197,34,51,.10);
+    }
+    .pill small{
+      color:var(--muted);
+      font-family:var(--mono);
+      font-size:11px;
+      opacity:.9;
+    }
+
+    /* Layout */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(39,23,15,.82), rgba(33,19,12,.78));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:16px 16px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .card h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.02em;
+    }
+    .card .meta{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .card .body{padding:14px 16px 18px}
+    .muted{color:var(--muted)}
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tag{
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      background: rgba(28,17,10,.55);
+      color:var(--muted);
+    }
+    .tag strong{color:var(--text); font-weight:600}
+
+    /* Buttons */
+    button, .btn{
+      cursor:pointer;
+      border:1px solid var(--line);
+      background: rgba(39,23,15,.8);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 12px;
+      font-size:13px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    button:hover, .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(197,34,51,.55);
+      background: rgba(197,34,51,.12);
+    }
+    .btn-accent{
+      border-color: rgba(197,34,51,.55);
+      background: rgba(197,34,51,.18);
+    }
+    .btn-accent:hover{background: rgba(197,34,51,.26)}
+    .btn small{font-family:var(--mono); color:var(--muted); font-size:11px}
+
+    /* Accordion */
+    details{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(28,17,10,.45);
+      margin: 10px 0;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .chev{
+      width:10px;height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+      transform: rotate(-45deg);
+      transition: transform .15s ease;
+      margin-left:10px;
+      flex:0 0 auto;
+      opacity:.85;
+    }
+    details[open] .chev{transform: rotate(45deg)}
+    .detail-body{padding-top:10px; color:var(--muted)}
+    .detail-body strong{color:var(--text)}
+
+    /* Inputs */
+    .field{
+      display:grid; gap:8px;
+      margin: 10px 0 12px;
+    }
+    input[type="search"], select{
+      width:100%;
+      border:1px solid var(--line);
+      background: rgba(28,17,10,.55);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius: 12px;
+      outline:none;
+    }
+    input[type="search"]::placeholder{color: rgba(217,198,187,.7)}
+    .hint{font-size:12px; color:var(--muted)}
+
+    /* Source list */
+    .source{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding:12px 12px;
+      background: rgba(28,17,10,.42);
+      display:grid;
+      gap:8px;
+      margin: 10px 0;
+    }
+    .source .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .source h3{margin:0; font-size:14px}
+    .badge{
+      font-size:11px;
+      font-family:var(--mono);
+      border:1px solid rgba(197,34,51,.45);
+      background: rgba(197,34,51,.12);
+      color: var(--text);
+      padding:4px 8px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .source p{margin:0; color:var(--muted); font-size:13px}
+    .source .chips{display:flex; flex-wrap:wrap; gap:6px}
+    .chip{
+      font-size:11px;
+      color:var(--muted);
+      border:1px solid var(--line);
+      padding:4px 8px;
+      border-radius:999px;
+      background: rgba(39,23,15,.6);
+    }
+
+    /* Timeline */
+    .timeline{display:grid; gap:10px}
+    .titem{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding:12px;
+      background: rgba(28,17,10,.42);
+      display:grid; gap:6px;
+    }
+    .titem .when{
+      font-family:var(--mono);
+      color: rgba(217,198,187,.85);
+      font-size:12px;
+    }
+    .titem .what{color:var(--text); font-weight:600}
+    .titem .why{color:var(--muted); font-size:13px}
+
+    /* Footer */
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      opacity:.9;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      transform: translateX(-50%);
+      bottom:18px;
+      background: rgba(39,23,15,.95);
+      border:1px solid rgba(197,34,51,.45);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:50;
+      max-width:min(92vw, 560px);
+    }
+    .toast.show{display:flex; gap:10px; align-items:center}
+    .toast .bar{
+      width:8px;height:8px;border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(197,34,51,.18);
+      flex:0 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header id="top">
+      <div class="header-inner">
+        <div class="kicker"><span class="dot"></span> Interactive dossier</div>
+        <h1>Hekate — Story, Sources & Characteristics</h1>
+        <p class="sub">
+          Hekate (Greek: Ἑκάτη) is a complex deity whose profile changes across time: from early mythic figure with
+          unusual honor in Hesiod, to a powerful liminal goddess of crossroads, night, and protective rites in later
+          Greek and Roman practice. This page lets you explore the <strong>story</strong>, the <strong>ancient sources</strong>,
+          and the <strong>core characteristics</strong>—with filters, expanders, and a sources explorer.
+        </p>
+        <div class="tagrow">
+          <span class="tag"><strong>Domains:</strong> liminality, crossroads, night, protection, magic</span>
+          <span class="tag"><strong>Iconography:</strong> torches, keys, dogs, triple form</span>
+          <span class="tag"><strong>Rites:</strong> offerings at crossroads (Deipnon), apotropaic practice</span>
+        </div>
+      </div>
+    </header>
+
+    <nav aria-label="Primary">
+      <div class="nav-links">
+        <a class="pill" href="#story">Story <small>#01</small></a>
+        <a class="pill" href="#characteristics">Characteristics <small>#02</small></a>
+        <a class="pill" href="#epithets">Epithets explorer <small>#03</small></a>
+        <a class="pill" href="#timeline">Timeline <small>#04</small></a>
+        <a class="pill" href="#sources">Sources <small>#05</small></a>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="toggleContrast" class="btn" type="button" title="Toggle contrast mode">
+          ⚑ <span>Contrast</span> <small>ALT+C</small>
+        </button>
+        <button id="copyLink" class="btn btn-accent" type="button" title="Copy page link">
+          ⎘ <span>Copy link</span> <small>ALT+L</small>
+        </button>
+      </div>
+    </nav>
+
+    <div class="grid">
+      <!-- LEFT: main content -->
+      <main class="stack" style="display:grid; gap:16px;">
+        <section id="story" class="card">
+          <div class="head">
+            <div>
+              <h2>1) The Story (mythic profile, not a single “one myth”)</h2>
+              <p class="meta">Hekate’s “story” is best understood as overlapping strands: genealogy, functions, and later cult practice.</p>
+            </div>
+          </div>
+          <div class="body">
+            <details open>
+              <summary>
+                <strong>Early Greek: honored, wide-ranging power</strong>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  In <strong>Hesiod’s Theogony</strong> (c. 700 BCE), Hekate is described with unusual respect:
+                  she receives honors from Zeus and is said to aid many spheres of human life—victory, prosperity,
+                  counsel, and more. This early portrait is less “witchcraft-goddess” and more a <strong>powerful helper</strong>
+                  whose reach spans boundaries.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <strong>Classical & Hellenistic: liminality becomes central</strong>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  Over time, Hekate’s presence intensifies around <strong>thresholds</strong>—doors, city gates,
+                  and especially <strong>crossroads</strong>—and around night, ghosts, and protective rites.
+                  Her cult image often becomes <strong>triple-formed</strong> (three bodies/faces) to “see” and guard
+                  multiple directions at a junction.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <strong>The Persephone strand: companion and guide in chthonic narratives</strong>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  In hymnic and later traditions, Hekate appears in the orbit of <strong>Demeter</strong> and <strong>Persephone</strong>:
+                  a torch-bearing witness/helper in the search and an attendant of Persephone. This helps explain her
+                  association with <strong>torches</strong>, night travel, and guidance between worlds.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <strong>Late antique & modern reception: “goddess of witchcraft”</strong>
+                <span class="chev" aria-hidden="true"></span>
+              </summary>
+              <div class="detail-body">
+                <p>
+                  In later Greco-Roman magical literature and modern esoteric revivals, Hekate becomes strongly identified
+                  with <strong>magic/witchcraft</strong>, necromantic themes, and as a patron of practitioners. This is a
+                  reception history built on earlier liminal/protective and chthonic associations.
+                </p>
+              </div>
+            </details>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn" type="button" data-action="expandAll">▾ Expand all</button>
+              <button class="btn" type="button" data-action="collapseAll">▸ Collapse all</button>
+              <button class="btn btn-accent" type="button" data-action="randomFact">✶ Random fact</button>
+            </div>
+
+            <p class="hint" id="factBox" style="margin-top:10px;"></p>
+          </div>
+        </section>
+
+        <section id="characteristics" class="card">
+          <div class="head">
+            <div>
+              <h2>2) Core Characteristics</h2>
+              <p class="meta">Use the toggles to build a “profile card” you can copy into your own notes or website.</p>
+            </div>
+          </div>
+          <div class="body">
+            <div class="field">
+              <label class="muted" for="profileMode"><strong>Profile mode</strong></label>
+              <select id="profileMode">
+                <option value="scholarly">Scholarly / historical</option>
+                <option value="practitioner">Practitioner-friendly (still source-aware)</option>
+                <option value="minimal">Minimal (just key symbols + domains)</option>
+              </select>
+              <div class="hint">This changes the generated summary below.</div>
+            </div>
+
+            <div style="display:grid; gap:10px;">
+              <div class="source" style="margin:0;">
+                <div class="top">
+                  <h3>Pick focus traits</h3>
+                  <span class="badge" id="traitCount">0 selected</span>
+                </div>
+                <div class="chips" id="traitChips"></div>
+              </div>
+
+              <div class="source" style="margin:0;">
+                <div class="top">
+                  <h3>Generated profile (click to copy)</h3>
+                  <span class="badge">copy</span>
+                </div>
+                <p id="profileText" style="white-space:pre-wrap;"></p>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-accent" type="button" id="copyProfile">⎘ Copy profile</button>
+                <button class="btn" type="button" id="clearTraits">↺ Clear</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="epithets" class="card">
+          <div class="head">
+            <div>
+              <h2>3) Epithets Explorer</h2>
+              <p class="meta">Browse common epithets (titles) and what they emphasize. Filter by theme.</p>
+            </div>
+          </div>
+          <div class="body">
+            <div class="field">
+              <input id="epithetSearch" type="search" placeholder="Search epithets (e.g., 'Enodia', 'Phosphoros', 'Kleidouchos')" />
+              <div class="hint">Tip: type “key”, “crossroad”, “torch”, “night”, “dog”.</div>
+            </div>
+            <div class="field">
+              <label class="muted" for="epithetTheme"><strong>Theme</strong></label>
+              <select id="epithetTheme">
+                <option value="all">All</option>
+                <option value="liminal">Liminal / crossroads</option>
+                <option value="light">Light / torches</option>
+                <option value="protective">Protection / guardianship</option>
+                <option value="chthonic">Chthonic / underworld</option>
+                <option value="civic">Civic / household</option>
+              </select>
+            </div>
+            <div id="epithetList" class="timeline" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="timeline" class="card">
+          <div class="head">
+            <div>
+              <h2>4) Quick Timeline (how her profile shifts)</h2>
+              <p class="meta">A lightweight view of development across eras (not exhaustive).</p>
+            </div>
+          </div>
+          <div class="body">
+            <div class="timeline" id="timelineList"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT: sources + tools -->
+      <aside style="display:grid; gap:16px;">
+        <section id="sources" class="card">
+          <div class="head">
+            <div>
+              <h2>5) Sources (Primary & reputable reference works)</h2>
+              <p class="meta">Search, filter by type, then open notes.</p>
+            </div>
+          </div>
+          <div class="body">
+            <div class="field">
+              <input id="sourceSearch" type="search" placeholder="Search sources (e.g., Hesiod, Homeric Hymn, Pausanias, PGM)" />
+              <div class="hint">These are “what to consult.” Add links you prefer in the data section.</div>
+            </div>
+
+            <div class="field">
+              <label class="muted" for="sourceType"><strong>Filter</strong></label>
+              <select id="sourceType">
+                <option value="all">All</option>
+                <option value="primary">Primary (ancient)</option>
+                <option value="reference">Reference (encyclopedic)</option>
+                <option value="secondary">Secondary (academic)</option>
+              </select>
+            </div>
+
+            <div id="sourceList" aria-live="polite"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn btn-accent" id="exportJson" type="button">⇣ Export data <small>JSON</small></button>
+              <button class="btn" id="printPage" type="button">⎙ Print / PDF</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="head">
+            <div>
+              <h2>Quick Tools</h2>
+              <p class="meta">Small utilities for readers and editors.</p>
+            </div>
+          </div>
+          <div class="body">
+            <div class="source" style="margin-top:0;">
+              <div class="top">
+                <h3>Reading mode</h3>
+                <span class="badge">ui</span>
+              </div>
+              <p>Hide the sidebar and focus on the main narrative.</p>
+              <button class="btn" id="toggleReading" type="button">☰ Toggle reading mode</button>
+            </div>
+
+            <div class="source">
+              <div class="top">
+                <h3>Auto-citations checklist</h3>
+                <span class="badge">editor</span>
+              </div>
+              <p>Use this when you add your own links and quotes.</p>
+              <details>
+                <summary><strong>Show checklist</strong><span class="chev"></span></summary>
+                <div class="detail-body">
+                  <ul style="margin:8px 0 0; padding-left:18px;">
+                    <li>Add book/edition details (translator, year).</li>
+                    <li>Prefer primary texts + academic reference works.</li>
+                    <li>Quote minimally; paraphrase with citations.</li>
+                    <li>Separate ancient claims from modern interpretations.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="source">
+              <div class="top">
+                <h3>Copyable “About” snippet</h3>
+                <span class="badge">copy</span>
+              </div>
+              <p id="aboutSnippet" style="white-space:pre-wrap;"></p>
+              <button class="btn btn-accent" id="copyAbout" type="button">⎘ Copy snippet</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      Built as a single HTML file for GitHub Pages. Palette: <span style="font-family:var(--mono)">#1c110a</span> &amp; <span style="font-family:var(--mono)">#c52233</span>.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="bar" aria-hidden="true"></span>
+    <span id="toastMsg">Copied.</span>
+  </div>
+
+  <script>
+    // -----------------------------
+    // Data: tweak/extend as you like
+    // -----------------------------
+    const facts = [
+      "Hekate’s profile shifts across time: early poetry emphasizes broad favor, later cult emphasizes liminality and protection.",
+      "Crossroads offerings (often called Deipnon in later contexts) reflect her role at boundaries and transitions.",
+      "Torches and keys are common symbols: guidance through darkness and guardianship of thresholds.",
+      "Dogs appear frequently in association with Hekate—guardianship, warning, and liminal night imagery.",
+      "Triple-formed images are common in later Greek practice to guard multiple directions at a junction."
+    ];
+
+    const traits = [
+      { id:"liminal", label:"Liminality / Thresholds", desc:"Crossroads, doorways, transitions; guardian of in-between states." },
+      { id:"crossroads", label:"Crossroads", desc:"Junctions, choices, fate-like turning points; three-way imagery." },
+      { id:"night", label:"Night & Darkness", desc:"Nocturnal rites, guidance in obscurity, the unseen." },
+      { id:"torch", label:"Torches / Light-bearing", desc:"Guidance, revelation, safe passage." },
+      { id:"keys", label:"Keys / Gatekeeping", desc:"Access, boundaries, guardianship of doors and mysteries." },
+      { id:"dogs", label:"Dogs", desc:"Guardianship, warning, liminal companions." },
+      { id:"protective", label:"Protection / Apotropaic", desc:"Warding, cleansing, defending households and travelers." },
+      { id:"chthonic", label:"Chthonic ties", desc:"Underworld adjacency; ghosts, spirits, and descent/ascent motifs." },
+      { id:"civic", label:"Civic & Household", desc:"Shrines near gates/doors; local cult practice." },
+      { id:"magic", label:"Magic / Witchcraft reception", desc:"Strong in later magical texts and modern practice." }
+    ];
+
+    const epithets = [
+      { name:"Enodia", theme:"liminal", meaning:"‘Of the roads’ — guidance and guardianship along paths and thresholds." },
+      { name:"Trioditis", theme:"liminal", meaning:"‘Of the three roads’ — crossroads, three-way junctions." },
+      { name:"Propylaia", theme:"civic", meaning:"‘Before the gate’ — guardian at entrances, city/household thresholds." },
+      { name:"Kleidouchos", theme:"protective", meaning:"‘Key-holder’ — gatekeeping, access, guardianship." },
+      { name:"Phosphoros", theme:"light", meaning:"‘Light-bringer’ — torchlight, guidance, revelation." },
+      { name:"Soteira", theme:"protective", meaning:"‘Savior’ — protective aspect, deliverance." },
+      { name:"Chthonia", theme:"chthonic", meaning:"‘Of the underworld/earth’ — chthonic proximity and rites." },
+      { name:"Nyktipolos", theme:"chthonic", meaning:"‘Night-wanderer’ — nocturnal presence, liminal roaming." },
+      { name:"Kourotrophos", theme:"protective", meaning:"‘Nurse of the young’ — protective nurturing aspect in some contexts." }
+    ];
+
+    const timeline = [
+      { when:"c. 700 BCE", what:"Hesiod’s Theogony", why:"Early poetic profile: unusually honored, wide-ranging aid across human affairs." },
+      { when:"Classical era", what:"Liminal + protective focus intensifies", why:"Cult practice highlights thresholds, gates, and night-associated protection." },
+      { when:"Hellenistic era", what:"Triple-formed iconography spreads", why:"Crossroads and multi-direction guardianship become visually explicit." },
+      { when:"Roman & Late Antique", what:"Magic literature foregrounds Hekate", why:"Ritual texts and later reception deepen her witchcraft association." },
+      { when:"Modern reception", what:"Esoteric revival + popular culture", why:"Hekate becomes a central figure in contemporary witchcraft traditions." }
+    ];
+
+    const sources = [
+      // Primary
+      { type:"primary", title:"Hesiod — Theogony (lines 411–452)", note:"Important early passage praising Hekate’s honors and powers." },
+      { type:"primary", title:"Homeric Hymn to Demeter", note:"Hekate appears as torch-bearing witness/helper in the Demeter–Persephone narrative strand." },
+      { type:"primary", title:"Pausanias — Description of Greece", note:"Useful for cult geography and local practices in different regions." },
+      { type:"primary", title:"Greek Magical Papyri (PGM)", note:"Late antique ritual texts where Hekate appears prominently in magical contexts." },
+
+      // Reference
+      { type:"reference", title:"Oxford Classical Dictionary (entries: Hecate; Magic; Religion)", note:"High-quality overview + pointers to scholarship." },
+      { type:"reference", title:"Brill’s New Pauly / Der Neue Pauly (Hekate)", note:"Encyclopedic summary with bibliographic guidance." },
+
+      // Secondary
+      { type:"secondary", title:"Sarah Iles Johnston — Hekate Soteira", note:"Academic monograph on Hekate’s roles and evolution (scholarly baseline)." },
+      { type:"secondary", title:"Daniel Ogden — Greek and Roman Necromancy / Magic studies", note:"Contextual scholarship on magic, spirits, and ritual landscapes." }
+    ];
+
+    // -----------------------------
+    // UI wiring
+    // -----------------------------
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    const toast = $("#toast");
+    const toastMsg = $("#toastMsg");
+    function showToast(msg="Done"){
+      toastMsg.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("show"), 2000);
+    }
+
+    // Expand/collapse story accordions
+    function expandCollapseAll(open){
+      $$("#story details").forEach(d => d.open = open);
+    }
+
+    // Random fact
+    function randomFact(){
+      const pick = facts[Math.floor(Math.random()*facts.length)];
+      $("#factBox").textContent = "✶ " + pick;
+    }
+    randomFact();
+
+    // Traits chips
+    const traitChips = $("#traitChips");
+    const selected = new Set();
+    function renderTraits(){
+      traitChips.innerHTML = "";
+      traits.forEach(t=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn";
+        b.style.width = "100%";
+        b.style.justifyContent = "space-between";
+        b.style.borderRadius = "14px";
+        b.style.padding = "10px 12px";
+        b.style.margin = "0";
+        b.style.background = selected.has(t.id) ? "rgba(197,34,51,.18)" : "rgba(39,23,15,.7)";
+        b.style.borderColor = selected.has(t.id) ? "rgba(197,34,51,.55)" : "rgba(245,239,233,.12)";
+        b.innerHTML = `<span><strong>${t.label}</strong><br><span class="muted" style="font-weight:400; font-size:12px;">${t.desc}</span></span>
+                       <span class="badge" style="border-color:rgba(245,239,233,.15); background:rgba(28,17,10,.35)">${selected.has(t.id) ? "selected" : "add"}</span>`;
+        b.addEventListener("click", ()=>{
+          selected.has(t.id) ? selected.delete(t.id) : selected.add(t.id);
+          renderTraits();
+          renderProfile();
+        });
+        traitChips.appendChild(b);
+      });
+      $("#traitCount").textContent = `${selected.size} selected`;
+    }
+
+    function renderProfile(){
+      const mode = $("#profileMode").value;
+      const chosen = traits.filter(t=>selected.has(t.id));
+      const labels = chosen.map(t=>t.label);
+
+      let base = "";
+      if(mode === "minimal"){
+        base = `Hekate — key domains & symbols:\n• Domains: ${labels.length ? labels.join(", ") : "liminality, crossroads, protection, night"}\n• Symbols: torches, keys, dogs; (often) triple-formed imagery.`;
+      } else if(mode === "practitioner"){
+        base = `Hekate is approached as a liminal guardian: crossroads, thresholds, and night-travel. Common symbols include torches (guidance), keys (gatekeeping), and dogs (warning/guardianship). Historically, her portrait shifts over time; modern “witchcraft” associations are strongest in later magical literature and contemporary practice.\n\nFocus traits: ${labels.length ? labels.join(", ") : "— select traits to personalize —"}`;
+      } else {
+        base = `Hekate (Ἑκάτη) is a multi-era Greek goddess whose functions develop across sources. Early poetry (notably Hesiod) presents her as unusually honored with broad influence; later evidence emphasizes liminal guardianship at thresholds (doors, gates, crossroads), nocturnal imagery, and protective/apotropaic rites. Late antique magical texts and modern reception contribute to her strong association with witchcraft.\n\nSelected analytical lenses: ${labels.length ? labels.join(", ") : "— select traits to personalize —"}`;
+      }
+
+      $("#profileText").textContent = base;
+    }
+
+    // Epithets
+    function renderEpithets(){
+      const q = $("#epithetSearch").value.trim().toLowerCase();
+      const theme = $("#epithetTheme").value;
+
+      const list = epithets.filter(e=>{
+        const matchesQ = !q || (e.name.toLowerCase().includes(q) || e.meaning.toLowerCase().includes(q));
+        const matchesTheme = (theme === "all") || (e.theme === theme);
+        return matchesQ && matchesTheme;
+      });
+
+      const box = $("#epithetList");
+      box.innerHTML = "";
+      if(!list.length){
+        box.innerHTML = `<div class="titem"><div class="what">No matches</div><div class="why">Try a different keyword or set Theme to “All”.</div></div>`;
+        return;
+      }
+
+      list.forEach(e=>{
+        const el = document.createElement("div");
+        el.className = "titem";
+        el.innerHTML = `
+          <div class="when">${e.theme.toUpperCase()}</div>
+          <div class="what">${e.name}</div>
+          <div class="why">${e.meaning}</div>
+        `;
+        el.addEventListener("click", async ()=>{
+          await navigator.clipboard.writeText(`${e.name} — ${e.meaning}`);
+          showToast(`Copied: ${e.name}`);
+        });
+        box.appendChild(el);
+      });
+    }
+
+    // Timeline
+    function renderTimeline(){
+      const box = $("#timelineList");
+      box.innerHTML = "";
+      timeline.forEach(t=>{
+        const el = document.createElement("div");
+        el.className = "titem";
+        el.innerHTML = `
+          <div class="when">${t.when}</div>
+          <div class="what">${t.what}</div>
+          <div class="why">${t.why}</div>
+        `;
+        box.appendChild(el);
+      });
+    }
+
+    // Sources
+    function renderSources(){
+      const q = $("#sourceSearch").value.trim().toLowerCase();
+      const type = $("#sourceType").value;
+
+      const list = sources.filter(s=>{
+        const matchesQ = !q || (s.title.toLowerCase().includes(q) || s.note.toLowerCase().includes(q));
+        const matchesType = (type === "all") || (s.type === type);
+        return matchesQ && matchesType;
+      });
+
+      const box = $("#sourceList");
+      box.innerHTML = "";
+      if(!list.length){
+        box.innerHTML = `<div class="source"><div class="top"><h3>No matches</h3><span class="badge">0</span></div><p>Try a different search or filter.</p></div>`;
+        return;
+      }
+
+      list.forEach(s=>{
+        const el = document.createElement("div");
+        el.className = "source";
+        el.innerHTML = `
+          <div class="top">
+            <h3>${s.title}</h3>
+            <span class="badge">${s.type}</span>
+          </div>
+          <p>${s.note}</p>
+          <div class="chips">
+            <span class="chip">Click to copy citation label</span>
+            <span class="chip">Add your preferred online link in code</span>
+          </div>
+        `;
+        el.addEventListener("click", async ()=>{
+          await navigator.clipboard.writeText(`${s.title} — ${s.note}`);
+          showToast("Copied source note");
+        });
+        box.appendChild(el);
+      });
+    }
+
+    // About snippet
+    function renderAbout(){
+      const txt =
+`About this page:
+An interactive guide to Hekate (Ἑκάτη): mythic strands, evolving cult roles, and key symbols. It separates ancient-source evidence (e.g., Hesiod; hymn tradition; later magical texts) from modern reception, so readers can track what changes across time.`;
+      $("#aboutSnippet").textContent = txt;
+    }
+
+    // Reading mode
+    let reading = false;
+    function toggleReading(){
+      reading = !reading;
+      const aside = document.querySelector("aside");
+      if(aside) aside.style.display = reading ? "none" : "grid";
+      showToast(reading ? "Reading mode on" : "Reading mode off");
+    }
+
+    // Contrast mode (slightly boosts separation)
+    let contrast = false;
+    function toggleContrast(){
+      contrast = !contrast;
+      document.documentElement.style.setProperty("--card", contrast ? "#2f1a11" : "#27170f");
+      document.documentElement.style.setProperty("--card2", contrast ? "#26140c" : "#21130c");
+      showToast(contrast ? "Contrast on" : "Contrast off");
+    }
+
+    // Export data JSON
+    function exportData(){
+      const payload = { facts, traits, epithets, timeline, sources };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hekate-data.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Exported hekate-data.json");
+    }
+
+    // Copy link
+    async function copyLink(){
+      const url = location.href.split("#")[0] + "#top";
+      await navigator.clipboard.writeText(url);
+      showToast("Copied page link");
+    }
+
+    // Copy profile
+    async function copyProfile(){
+      await navigator.clipboard.writeText($("#profileText").textContent);
+      showToast("Copied profile text");
+    }
+
+    // Copy about
+    async function copyAbout(){
+      await navigator.clipboard.writeText($("#aboutSnippet").textContent);
+      showToast("Copied snippet");
+    }
+
+    // Wire events
+    document.addEventListener("click", (e)=>{
+      const btn = e.target.closest("[data-action]");
+      if(!btn) return;
+      const act = btn.getAttribute("data-action");
+      if(act === "expandAll") expandCollapseAll(true);
+      if(act === "collapseAll") expandCollapseAll(false);
+      if(act === "randomFact") randomFact();
+    });
+
+    $("#profileMode").addEventListener("change", renderProfile);
+    $("#epithetSearch").addEventListener("input", renderEpithets);
+    $("#epithetTheme").addEventListener("change", renderEpithets);
+
+    $("#sourceSearch").addEventListener("input", renderSources);
+    $("#sourceType").addEventListener("change", renderSources);
+
+    $("#toggleReading").addEventListener("click", toggleReading);
+    $("#toggleContrast").addEventListener("click", toggleContrast);
+    $("#exportJson").addEventListener("click", exportData);
+    $("#printPage").addEventListener("click", ()=>window.print());
+    $("#copyLink").addEventListener("click", copyLink);
+    $("#copyProfile").addEventListener("click", copyProfile);
+    $("#copyAbout").addEventListener("click", copyAbout);
+
+    $("#clearTraits").addEventListener("click", ()=>{
+      selected.clear();
+      renderTraits();
+      renderProfile();
+      showToast("Cleared traits");
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e)=>{
+      if(!e.altKey) return;
+      const k = e.key.toLowerCase();
+      if(k === "c"){ e.preventDefault(); toggleContrast(); }
+      if(k === "l"){ e.preventDefault(); copyLink(); }
+    });
+
+    // Init
+    renderTraits();
+    renderProfile();
+    renderEpithets();
+    renderTimeline();
+    renderSources();
+    renderAbout();
+  </script>
+</body>
+</html>
